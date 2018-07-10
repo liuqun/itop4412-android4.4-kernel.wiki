@@ -31,3 +31,18 @@ CROSS_COMPILE=arm-none-linux-gnueabi- \
 ARCH=arm \
 make zImage
 ```
+
+## 修改内核配置, 添加 WiFi 驱动模块相应的内容后重新编译内核
+```
+# Clean up
+make mrproper
+# Create .config file with WiFi and bluetooth
+cp config_for_android_scp_wifi\&Bluetooth .config
+make ARCH=arm menuconfig
+
+# Select toolchain using bash env
+PATH="/usr/local/arm/arm-2009q3/bin:$PATH" \
+CROSS_COMPILE=arm-none-linux-gnueabi- \
+ARCH=arm \
+make zImage modules
+```
